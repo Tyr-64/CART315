@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://rs0rci1c0m1d"]
+
+[ext_resource type="PackedScene" uid="uid://cctx2rqnn8cyw" path="res://Scenes/metro.blend" id="1_j8r8j"]
+
+[node name="metro" unique_id=1628060339 instance=ExtResource("1_j8r8j")]
+
+[node name="Cube_005" parent="." index="3" unique_id=905841681]
+ignore_occlusion_culling = true
+
+[node name="Point_014" parent="." index="20" unique_id=632839411]
+shadow_enabled = true
+
+[node name="Point_015" parent="." index="21" unique_id=1966191573]
+shadow_enabled = true
+
+[node name="Point_016" parent="." index="22" unique_id=1426525769]
+shadow_enabled = true
+
+[node name="Point_017" parent="." index="23" unique_id=1016065053]
+shadow_enabled = true
+
+[node name="Point_018" parent="." index="24" unique_id=1871036137]
+shadow_enabled = true
+
+[node name="Point_019" parent="." index="25" unique_id=1274274096]
+transform = Transform3D(0.9999998, -0.0002775931, 0.0004926913, -0.00049269106, 9.557544e-07, 0.9999999, -0.00027759356, -0.99999994, 8.0281063e-07, 154.90579, 8.271597, -64.809235)
+shadow_enabled = true
+
+[node name="Point_020" parent="." index="26" unique_id=1372994393]
+shadow_enabled = true
+
+[node name="Point_021" parent="." index="27" unique_id=1541932436]
+shadow_enabled = true
+
+[node name="Point_022" parent="." index="28" unique_id=1990664286]
+shadow_enabled = true
+
+[node name="Point_023" parent="." index="29" unique_id=1010786076]
+shadow_enabled = true
+
+[node name="Point_024" parent="." index="30" unique_id=1323242402]
+shadow_enabled = true
+
+[node name="Point_026" parent="." index="32" unique_id=1780899202]
+shadow_enabled = true
