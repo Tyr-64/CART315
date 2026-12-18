@@ -53,5 +53,9 @@ func _physics_process(delta):
 	move_and_slide()
 
 
-func _on_area_3d_body_entered(body: Node3D) -> void:
-	print("heyyyyyyyyy")
+
+
+
+func _on_area_3d_body_entered(body: Node3D, extra_arg_0: int) -> void:
+	print("hit")
+	

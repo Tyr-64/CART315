@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://cr6s707dc5265"]
 
+[ext_resource type="Script" uid="uid://c1v4tbk2vrbeu" path="res://Scripts/color_rect.gd" id="1_jjvhh"]
+[ext_resource type="Script" uid="uid://chb5iwwlhfkum" path="res://Scripts/3dButton.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://rs0rci1c0m1d" path="res://Scenes/metro.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://can58rbncok8" path="res://Scripts/stairExit.gd" id="3_8gbba"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sxki6"]
+size = Vector3(0.6858139, 1.9785156, 1.4392395)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
+albedo_color = Color(0.8699189, 0.07733031, 0.16167721, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21xkr"]
+size = Vector3(1.3059196, 0.67333984, 0.55997086)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bo1nx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -19,7 +30,31 @@ ambient_light_sky_contribution = 0.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_sxki6"]
 size = Vector3(11.768555, 17.238464, 10.517334)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gbba"]
+size = Vector3(25.333252, 17.800873, 48.030457)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjvhh"]
+size = Vector3(6.8173065, 17.800873, 14.020077)
+
 [node name="Main" type="Node3D" unique_id=699816152]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1812528522]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 69.46557, 2.7331815, -44.07908)
+mesh = SubResource("BoxMesh_sxki6")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=29344288]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 69.679504, 3.0838408, -44.087532)
+material_override = SubResource("StandardMaterial3D_jjvhh")
+mesh = SubResource("BoxMesh_21xkr")
+script = ExtResource("1_kry3j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1656125905]
+offset_left = -284.0
+offset_top = -129.0
+offset_right = 2261.0
+offset_bottom = 1232.0
+mouse_filter = 2
+script = ExtResource("1_jjvhh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=802411769]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -30,6 +65,8 @@ environment = SubResource("Environment_jjvhh")
 
 [node name="Player" parent="." unique_id=778994404 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0109259, 1.0961204, 3.197731)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1317132411]
 use_collision = true
@@ -89,10 +126,39 @@ size = Vector3(2.9776611, 2.4400024, 5.286255)
 transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1180636003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.159569)
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("3_8gbba")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1361932990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.248383, 10.94553, 30.78646)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.248383, 10.94553, 21.660812)
 shape = SubResource("BoxShape3D_sxki6")
 
-[connection signal="body_entered" from="Area3D" to="Player" method="_on_area_3d_body_entered"]
+[node name="Area3D2" type="Area3D" parent="." unique_id=1734017829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.94292, -48.645267, -4.220463)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_8gbba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=550985639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.911713, 11.226734, 0.49780273)
+shape = SubResource("BoxShape3D_8gbba")
+
+[node name="Area3D3" type="Area3D" parent="." unique_id=1214727793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.718216, 9.2687, -57.69495)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_8gbba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D3" unique_id=2017757802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.725655, -5.7664604, 13.559025)
+shape = SubResource("BoxShape3D_jjvhh")
+
+[connection signal="body_entered" from="Area3D" to="Player" method="_on_area_3d_body_entered" binds= [0]]
+[connection signal="body_entered" from="Area3D" to="ColorRect" method="_on_area_3d_body_entered" binds= [0]]
+[connection signal="body_entered" from="Area3D2" to="Player" method="_on_area_3d_body_entered" binds= [1]]
+[connection signal="body_entered" from="Area3D2" to="ColorRect" method="_on_area_3d_body_entered" binds= [1]]
+[connection signal="body_entered" from="Area3D3" to="MeshInstance3D2" method="_on_area_3d_3_body_entered"]
+[connection signal="body_entered" from="Area3D3" to="Player" method="_on_area_3d_body_entered" binds= [2]]
+[connection signal="body_entered" from="Area3D3" to="ColorRect" method="_on_area_3d_body_entered" binds= [2]]
