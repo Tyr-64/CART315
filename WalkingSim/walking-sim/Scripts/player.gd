@@ -7,7 +7,7 @@ extends CharacterBody3D
 @export var air_resistance = 2.0
 
 var input_direction : Vector2
-var speed : float = 5.0
+var speed : float = 6.0
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D

@@ -27,23 +27,23 @@ area_size = Vector2(81.58894, 0.013908386)
 [node name="OmniLight3D" type="OmniLight3D" parent="." index="11" unique_id=1043214988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.05971, 4.4462395, -19.50309)
 light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
-light_energy = 6.186
+light_energy = 5.036
 shadow_enabled = true
-omni_range = 31.747
+omni_range = 25.542
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." index="12" unique_id=719944705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.83911, 4.4462395, -19.50309)
 light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
-light_energy = 6.186
+light_energy = 5.036
 shadow_enabled = true
-omni_range = 31.747
+omni_range = 25.542
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="." index="13" unique_id=153547138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.94574, 4.4462395, -19.50309)
 light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
-light_energy = 6.038
+light_energy = 5.036
 shadow_enabled = true
-omni_range = 31.747
+omni_range = 25.542
 
 [node name="OmniLight3D9" type="OmniLight3D" parent="." index="14" unique_id=716644314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.16475, 7.7417126, -22.213001)
@@ -124,20 +124,20 @@ omni_range = 61.352
 [node name="OmniLight3D5" type="OmniLight3D" parent="." index="25" unique_id=2055217894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.05971, 4.4462395, 19.393879)
 light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
-light_energy = 6.186
+light_energy = 5.036
 shadow_enabled = true
-omni_range = 31.747
+omni_range = 25.542
 
 [node name="OmniLight3D6" type="OmniLight3D" parent="." index="26" unique_id=62133970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.83911, 4.4462395, 19.393879)
 light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
-light_energy = 6.186
+light_energy = 5.036
 shadow_enabled = true
-omni_range = 31.747
+omni_range = 25.542
 
 [node name="OmniLight3D7" type="OmniLight3D" parent="." index="27" unique_id=1390060228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.94574, 4.4462395, 19.393879)
 light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
-light_energy = 6.038
+light_energy = 5.036
 shadow_enabled = true
-omni_range = 31.747
+omni_range = 25.542

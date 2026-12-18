@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://rs0rci1c0m1d" path="res://Scenes/metro.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://can58rbncok8" path="res://Scripts/stairExit.gd" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://c8s0ptu3r8cq4" path="res://Scripts/csg_combiner_3d.gd" id="4_6bp64"]
+[ext_resource type="Script" uid="uid://beei6kkmlhdga" path="res://Scripts/player_anim.gd" id="7_344ge"]
+[ext_resource type="Script" uid="uid://diubulo4hykj7" path="res://Scripts/train_anim.gd" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://bpr4mrxjx6cy4" path="res://Scripts/fades.gd" id="9_ynf5e"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_sxki6"]
 size = Vector3(0.6858139, 1.9785156, 1.4392395)
@@ -36,24 +40,153 @@ size = Vector3(25.333252, 17.800873, 48.030457)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jjvhh"]
 size = Vector3(6.8173065, 17.800873, 14.020077)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynf5e"]
+size = Vector3(14.502892, 5.7195053, 3.7335348)
+
+[sub_resource type="Animation" id="Animation_21xkr"]
+resource_name = "PlayerOnTrain"
+length = 10.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 16.73568, 3.2090569, -6.1230884, 10, 1, 177.53542, 3.2090569, -6.123089)
+
+[sub_resource type="Animation" id="Animation_6bp64"]
+resource_name = "RESET"
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -14.702747, 3.4425755, 11.791912)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6bp64"]
+_data = {
+&"PlayerOnTrain": SubResource("Animation_21xkr"),
+&"RESET": SubResource("Animation_6bp64")
+}
+
+[sub_resource type="Animation" id="Animation_344ge"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCombiner3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+
+[sub_resource type="Animation" id="Animation_ynf5e"]
+resource_name = "TrainExit"
+length = 10.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCombiner3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 10, 1, 156.9847, 0, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hptm8"]
+_data = {
+&"RESET": SubResource("Animation_344ge"),
+&"TrainExit": SubResource("Animation_ynf5e")
+}
+
+[sub_resource type="Animation" id="Animation_hptm8"]
+resource_name = "FadeBlack"
+length = 1.4666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6iyac"]
+resource_name = "FadeWhite"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fdnlq"]
+resource_name = "LongFadeBlack"
+length = 6.5217
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.0333333, 6.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d1ilt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6iyac"]
+_data = {
+&"FadeBlack": SubResource("Animation_hptm8"),
+&"FadeWhite": SubResource("Animation_6iyac"),
+&"LongFadeBlack": SubResource("Animation_fdnlq"),
+&"RESET": SubResource("Animation_d1ilt")
+}
+
 [node name="Main" type="Node3D" unique_id=699816152]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1812528522]
 transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 69.46557, 2.7331815, -44.07908)
 mesh = SubResource("BoxMesh_sxki6")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=29344288]
+[node name="Switch" type="MeshInstance3D" parent="." unique_id=29344288]
 transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 69.679504, 3.0838408, -44.087532)
 material_override = SubResource("StandardMaterial3D_jjvhh")
 mesh = SubResource("BoxMesh_21xkr")
 script = ExtResource("1_kry3j")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1656125905]
+[node name="Screen" type="ColorRect" parent="." unique_id=1836535631]
 offset_left = -284.0
 offset_top = -129.0
 offset_right = 2261.0
 offset_bottom = 1232.0
 mouse_filter = 2
+color = Color(0, 0, 0, 0)
 script = ExtResource("1_jjvhh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=802411769]
@@ -64,16 +197,13 @@ visible = false
 environment = SubResource("Environment_jjvhh")
 
 [node name="Player" parent="." unique_id=778994404 instance=ExtResource("2_bo1nx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0109259, 1.0961204, 3.197731)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.702747, 3.4425755, 11.791912)
 collision_layer = 3
 collision_mask = 3
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1317132411]
 use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=307643821]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.96293, 0.33911633, 0)
-size = Vector3(2.9776611, 1, 1)
+script = ExtResource("4_6bp64")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1285345732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.358206, 1.7341614, -4.3745537)
@@ -82,10 +212,6 @@ size = Vector3(18.568207, 1, 7.0025024)
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1300755190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.358206, 7.531934, -4.3745537)
 size = Vector3(18.568207, 1, 7.0025024)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1511158702]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6517358, 0.31835616, -5.7990456)
-size = Vector3(2.9776611, 1, 5.286255)
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=207677050]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 12.81776, 4.5415425, -7.358224)
@@ -110,18 +236,6 @@ size = Vector3(6.299816, 1, 7.0025024)
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 18.358206, 4.5415425, -1.3844461)
 size = Vector3(18.568207, 1, 7.0025024)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=666293023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9733624, 1.0383574, -10.206689)
-size = Vector3(2.9776611, 2.4400024, 5.286255)
-
-[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1496099553]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.9733627, 0.31835616, 5.2157416)
-size = Vector3(2.9776611, 1, 5.286255)
-
-[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=386177868]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.6517355, 1.0383574, 9.623384)
-size = Vector3(2.9776611, 2.4400024, 5.286255)
-
 [node name="metro" parent="." unique_id=266853327 instance=ExtResource("2_8gbba")]
 transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)
 
@@ -132,7 +246,7 @@ collision_mask = 2
 script = ExtResource("3_8gbba")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1361932990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.248383, 10.94553, 21.660812)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.248383, 10.94553, 16.601114)
 shape = SubResource("BoxShape3D_sxki6")
 
 [node name="Area3D2" type="Area3D" parent="." unique_id=1734017829]
@@ -155,10 +269,36 @@ script = ExtResource("3_8gbba")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.725655, -5.7664604, 13.559025)
 shape = SubResource("BoxShape3D_jjvhh")
 
+[node name="Area3D4" type="Area3D" parent="." unique_id=1304717425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.939636, 8.98572, -11.73386)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_8gbba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D4" unique_id=1566385586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.882862, -5.598381, 8.415754)
+shape = SubResource("BoxShape3D_ynf5e")
+
+[node name="PlayerAnim" type="AnimationPlayer" parent="." unique_id=245940066]
+libraries/ = SubResource("AnimationLibrary_6bp64")
+script = ExtResource("7_344ge")
+
+[node name="TrainAnim" type="AnimationPlayer" parent="." unique_id=1333528750]
+root_node = NodePath("../PlayerAnim")
+libraries/ = SubResource("AnimationLibrary_hptm8")
+script = ExtResource("8_ynf5e")
+
+[node name="Fades" type="AnimationPlayer" parent="." unique_id=1343419113]
+root_node = NodePath("../Area3D4")
+libraries/ = SubResource("AnimationLibrary_6iyac")
+script = ExtResource("9_ynf5e")
+
 [connection signal="body_entered" from="Area3D" to="Player" method="_on_area_3d_body_entered" binds= [0]]
-[connection signal="body_entered" from="Area3D" to="ColorRect" method="_on_area_3d_body_entered" binds= [0]]
+[connection signal="body_entered" from="Area3D" to="Fades" method="_on_area_3d_body_entered" binds= [0]]
 [connection signal="body_entered" from="Area3D2" to="Player" method="_on_area_3d_body_entered" binds= [1]]
-[connection signal="body_entered" from="Area3D2" to="ColorRect" method="_on_area_3d_body_entered" binds= [1]]
-[connection signal="body_entered" from="Area3D3" to="MeshInstance3D2" method="_on_area_3d_3_body_entered"]
+[connection signal="body_entered" from="Area3D2" to="Fades" method="_on_area_3d_body_entered" binds= [1]]
+[connection signal="body_entered" from="Area3D3" to="Switch" method="_on_area_3d_3_body_entered"]
 [connection signal="body_entered" from="Area3D3" to="Player" method="_on_area_3d_body_entered" binds= [2]]
-[connection signal="body_entered" from="Area3D3" to="ColorRect" method="_on_area_3d_body_entered" binds= [2]]
+[connection signal="body_entered" from="Area3D4" to="PlayerAnim" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="TrainAnim" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="Fades" method="_on_area_3d_body_entered" binds= [3]]
