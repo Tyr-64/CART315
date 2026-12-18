@@ -51,3 +51,7 @@ func _physics_process(delta):
 			velocity.x = horizontal_velocity.x
 			velocity.z = horizontal_velocity.z
 	move_and_slide()
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	print("heyyyyyyyyy")

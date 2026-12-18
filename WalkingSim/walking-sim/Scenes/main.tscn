@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://rs0rci1c0m1d" path="res://Scenes/metro.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://can58rbncok8" path="res://Scripts/stairExit.gd" id="3_8gbba"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bo1nx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,6 +15,9 @@ sky_material = SubResource("ProceduralSkyMaterial_bo1nx")
 background_mode = 2
 sky = SubResource("Sky_8gbba")
 ambient_light_sky_contribution = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxki6"]
+size = Vector3(11.768555, 17.238464, 10.517334)
 
 [node name="Main" type="Node3D" unique_id=699816152]
 
@@ -83,3 +87,12 @@ size = Vector3(2.9776611, 2.4400024, 5.286255)
 
 [node name="metro" parent="." unique_id=266853327 instance=ExtResource("2_8gbba")]
 transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1180636003]
+script = ExtResource("3_8gbba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1361932990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.248383, 10.94553, 30.78646)
+shape = SubResource("BoxShape3D_sxki6")
+
+[connection signal="body_entered" from="Area3D" to="Player" method="_on_area_3d_body_entered"]
