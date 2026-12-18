@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dltwk67n3sbhd"]
+
+[resource]
+resource_name = "Material.006"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.04430307, 0.04430307, 0.04430307, 1)
+metallic = 0.47
+metallic_specular = 0.52
+roughness = 0.95
+metadata/extras = {
+"anvil_material_schema_version": 0.0
+}

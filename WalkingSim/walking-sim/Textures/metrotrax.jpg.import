@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbjps7x62ls35"
-path.s3tc="res://.godot/imported/metrotrax.jpg-68f39d2c154811449088a9982478e9e5.s3tc.ctex"
+path.s3tc="res://.godot/imported/metrotrax.jpg-ffbf07df5f336be46dd091cff7ff45e9.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Textures/metrotrax.jpg"
-dest_files=["res://.godot/imported/metrotrax.jpg-68f39d2c154811449088a9982478e9e5.s3tc.ctex"]
+source_file="res://textures/metrotrax.jpg"
+dest_files=["res://.godot/imported/metrotrax.jpg-ffbf07df5f336be46dd091cff7ff45e9.s3tc.ctex"]
 
 [params]
 

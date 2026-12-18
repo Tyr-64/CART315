@@ -13,7 +13,6 @@ config_version=5
 config/name="WalkingSim"
 run/main_scene="uid://cr6s707dc5265"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
 
 [display]
 
@@ -64,3 +63,4 @@ down={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+limits/opengl/max_lights_per_object=15

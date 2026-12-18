@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cctx2rqnn8cyw"
-path="res://.godot/imported/metro.blend-471f9df7e04afbc1d8e6dbad342bf572.scn"
+uid="uid://c4d1ckm5da0ie"
+path="res://.godot/imported/metro.blend-5b1508051a36c27a270887d794b5ccee.scn"
 
 [deps]
 
-source_file="res://Scenes/metro.blend"
-dest_files=["res://.godot/imported/metro.blend-471f9df7e04afbc1d8e6dbad342bf572.scn"]
+source_file="res://metro.blend"
+dest_files=["res://.godot/imported/metro.blend-5b1508051a36c27a270887d794b5ccee.scn"]
 
 [params]
 
@@ -36,26 +36,35 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "nodes": {
-"PATH:Cube_001": {
+"PATH:InnerMaze": {
 "generate/physics": true
 },
-"PATH:Cube_002": {
+"PATH:OuterMaze": {
 "generate/physics": true
 },
-"PATH:Cube_005": {
+"PATH:Plat1": {
+"generate/physics": true
+},
+"PATH:Plat2": {
+"generate/physics": true
+},
+"PATH:Platform": {
+"generate/physics": true
+},
+"PATH:Tunnel": {
 "generate/physics": true
 }
 }
 }
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
-blender/nodes/punctual_lights=true
-blender/nodes/cameras=true
+blender/nodes/punctual_lights=false
+blender/nodes/cameras=false
 blender/nodes/custom_properties=true
 blender/nodes/modifiers=1
 blender/meshes/vertex_colors=1

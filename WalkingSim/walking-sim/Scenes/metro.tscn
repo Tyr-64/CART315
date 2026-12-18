@@ -1,45 +1,143 @@
 [gd_scene format=3 uid="uid://rs0rci1c0m1d"]
 
-[ext_resource type="PackedScene" uid="uid://cctx2rqnn8cyw" path="res://Scenes/metro.blend" id="1_j8r8j"]
+[ext_resource type="PackedScene" uid="uid://c4d1ckm5da0ie" path="res://metro.blend" id="1_j8r8j"]
 
-[node name="metro" unique_id=1628060339 instance=ExtResource("1_j8r8j")]
+[node name="metro" unique_id=266853327 instance=ExtResource("1_j8r8j")]
 
-[node name="Cube_005" parent="." index="3" unique_id=905841681]
-ignore_occlusion_culling = true
+[node name="InnerMaze" parent="." index="3" unique_id=965230291]
+layers = 2
 
-[node name="Point_014" parent="." index="20" unique_id=632839411]
+[node name="OuterMaze" parent="." index="4" unique_id=1190748400]
+layers = 4
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." index="9" unique_id=708750857]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.5748811, 10.500678, 15.445463)
+light_energy = 40.0
+area_range = 21.601
+area_normalize_energy = false
+area_size = Vector2(81.58894, 0.013908386)
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="." index="10" unique_id=796094674]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.5748811, 10.500678, -15.890476)
+light_energy = 40.0
+area_range = 21.601
+area_normalize_energy = false
+area_size = Vector2(81.58894, 0.013908386)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="11" unique_id=1043214988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.05971, 4.4462395, -19.50309)
+light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
+light_energy = 6.186
 shadow_enabled = true
+omni_range = 31.747
 
-[node name="Point_015" parent="." index="21" unique_id=1966191573]
+[node name="OmniLight3D2" type="OmniLight3D" parent="." index="12" unique_id=719944705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.83911, 4.4462395, -19.50309)
+light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
+light_energy = 6.186
 shadow_enabled = true
+omni_range = 31.747
 
-[node name="Point_016" parent="." index="22" unique_id=1426525769]
+[node name="OmniLight3D3" type="OmniLight3D" parent="." index="13" unique_id=153547138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.94574, 4.4462395, -19.50309)
+light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 31.747
 
-[node name="Point_017" parent="." index="23" unique_id=1016065053]
+[node name="OmniLight3D9" type="OmniLight3D" parent="." index="14" unique_id=716644314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.16475, 7.7417126, -22.213001)
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 37.431
 
-[node name="Point_018" parent="." index="24" unique_id=1871036137]
+[node name="OmniLight3D10" type="OmniLight3D" parent="." index="15" unique_id=263248809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.16475, 7.7417126, -45.901554)
+layers = 2
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
 
-[node name="Point_019" parent="." index="25" unique_id=1274274096]
-transform = Transform3D(0.9999998, -0.0002775931, 0.0004926913, -0.00049269106, 9.557544e-07, 0.9999999, -0.00027759356, -0.99999994, 8.0281063e-07, 154.90579, 8.271597, -64.809235)
+[node name="OmniLight3D11" type="OmniLight3D" parent="." index="16" unique_id=2146197985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 258.03473, 7.7417126, -45.45144)
+layers = 3
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
 
-[node name="Point_020" parent="." index="26" unique_id=1372994393]
+[node name="OmniLight3D12" type="OmniLight3D" parent="." index="17" unique_id=2119365575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 222.56537, 7.7417126, -93.405075)
+layers = 4
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
 
-[node name="Point_021" parent="." index="27" unique_id=1541932436]
+[node name="OmniLight3D13" type="OmniLight3D" parent="." index="18" unique_id=982160888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.82455, 7.7417126, -97.845924)
+layers = 4
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
 
-[node name="Point_022" parent="." index="28" unique_id=1990664286]
+[node name="OmniLight3D14" type="OmniLight3D" parent="." index="19" unique_id=1894471049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.04865, 7.7417126, -95.43189)
+layers = 4
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
 
-[node name="Point_023" parent="." index="29" unique_id=1010786076]
+[node name="OmniLight3D15" type="OmniLight3D" parent="." index="20" unique_id=966537713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.04865, 7.7417126, -65.739716)
+layers = 4
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
 
-[node name="Point_024" parent="." index="30" unique_id=1323242402]
+[node name="OmniLight3D16" type="OmniLight3D" parent="." index="21" unique_id=492770760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.33607, 7.7417126, -65.739716)
+layers = 4
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
 
-[node name="Point_026" parent="." index="32" unique_id=1780899202]
+[node name="OmniLight3D17" type="OmniLight3D" parent="." index="22" unique_id=1867752125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.04608, 7.7417126, -45.51752)
+layers = 4
+light_energy = 6.038
 shadow_enabled = true
+omni_range = 32.088
+
+[node name="OmniLight3D18" type="OmniLight3D" parent="." index="23" unique_id=388660556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.037254, 7.7417126, -40.802105)
+layers = 2
+light_energy = 6.038
+shadow_enabled = true
+omni_range = 32.088
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." index="24" unique_id=399507285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 258.6017, -4.2375646, -1.1283255)
+light_color = Color(0.1877479, 0.14876115, 1, 1)
+light_energy = 13.33
+shadow_enabled = true
+omni_range = 61.352
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." index="25" unique_id=2055217894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.05971, 4.4462395, 19.393879)
+light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
+light_energy = 6.186
+shadow_enabled = true
+omni_range = 31.747
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="." index="26" unique_id=62133970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.83911, 4.4462395, 19.393879)
+light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
+light_energy = 6.186
+shadow_enabled = true
+omni_range = 31.747
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="." index="27" unique_id=1390060228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.94574, 4.4462395, 19.393879)
+light_color = Color(0.20645174, 1.982987e-05, 0.8145923, 1)
+light_energy = 6.038
+shadow_enabled = true
+omni_range = 31.747

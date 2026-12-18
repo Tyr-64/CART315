@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://cr6s707dc5265"]
 
-[ext_resource type="Texture2D" uid="uid://s5sjrufvva5h" path="res://Textures/PXL_20260607_145633893.RAW-01~3.jpg" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://rs0rci1c0m1d" path="res://Scenes/metro.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="2_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://rs0rci1c0m1d" path="res://Scenes/metro.tscn" id="4_jjvhh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bo1nx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,21 +13,9 @@ sky_material = SubResource("ProceduralSkyMaterial_bo1nx")
 [sub_resource type="Environment" id="Environment_jjvhh"]
 background_mode = 2
 sky = SubResource("Sky_8gbba")
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_sxki6"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m7ri8"]
-albedo_texture = ExtResource("1_jjgbg")
-
-[sub_resource type="QuadMesh" id="QuadMesh_sxki6"]
-material = SubResource("StandardMaterial3D_m7ri8")
-size = Vector2(40, 40)
-orientation = 1
+ambient_light_sky_contribution = 0.0
 
 [node name="Main" type="Node3D" unique_id=699816152]
-
-[node name="metro2" parent="." unique_id=1628060339 instance=ExtResource("4_jjvhh")]
-transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=802411769]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -36,15 +23,6 @@ visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=182391663]
 environment = SubResource("Environment_jjvhh")
-
-[node name="WorldFloor" type="StaticBody3D" parent="." unique_id=2000052237]
-visible = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldFloor" unique_id=1405293604]
-shape = SubResource("WorldBoundaryShape3D_sxki6")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldFloor" unique_id=901614034]
-mesh = SubResource("QuadMesh_sxki6")
 
 [node name="Player" parent="." unique_id=778994404 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0109259, 1.0961204, 3.197731)
@@ -102,3 +80,6 @@ size = Vector3(2.9776611, 1, 5.286255)
 [node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=386177868]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.6517355, 1.0383574, 9.623384)
 size = Vector3(2.9776611, 2.4400024, 5.286255)
+
+[node name="metro" parent="." unique_id=266853327 instance=ExtResource("2_8gbba")]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)

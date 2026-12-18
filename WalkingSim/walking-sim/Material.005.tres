@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bihohu5gvk2rs"]
+
+[resource]
+resource_name = "Material.005"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.5
+metadata/extras = {
+"anvil_material_schema_version": 0.0
+}

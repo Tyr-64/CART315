@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://tradedaywf0e"]
+
+[ext_resource type="PackedScene" uid="uid://b5kip0xgiuku6" path="res://metro.blend" id="1_3g0in"]
+
+[node name="metro" unique_id=2061099614 instance=ExtResource("1_3g0in")]
+
+[node name="Cube_005" parent="." index="3" unique_id=922633839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009731293, 0.019059658, -0.0016975403)
+
+[node name="Point" parent="." index="6" unique_id=1632976115]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -30.558815, 9.699621, 15.6342945)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_001" parent="." index="7" unique_id=1663766970]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -19.916212, 9.699621, 15.6342945)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_002" parent="." index="8" unique_id=1901446406]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -10.09227, 9.699621, 15.6342945)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_003" parent="." index="9" unique_id=142171018]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.012496948, 9.699621, 15.6342945)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_004" parent="." index="10" unique_id=25511904]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 10.630106, 9.699621, 15.6342945)
+light_energy = 16.0
+shadow_enabled = true
+
+[node name="Point_005" parent="." index="11" unique_id=464482786]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 20.454048, 9.699621, 15.6342945)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_006" parent="." index="12" unique_id=1697525568]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 29.970991, 9.699621, 15.6342945)
+light_energy = 15.39
+shadow_enabled = true
+
+[node name="Point_007" parent="." index="13" unique_id=1369269216]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -30.558815, 9.699621, -16.276817)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_008" parent="." index="14" unique_id=491596944]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -19.916212, 9.699621, -16.276817)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_009" parent="." index="15" unique_id=1604896577]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -10.09227, 9.699621, -16.276817)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_010" parent="." index="16" unique_id=507954555]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.012496948, 9.699621, -16.276817)
+light_energy = 19.675
+shadow_enabled = true
+
+[node name="Point_011" parent="." index="17" unique_id=1214798538]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 10.630106, 9.699621, -16.276817)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_012" parent="." index="18" unique_id=1981060644]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 20.454048, 9.699621, -16.276817)
+light_energy = 16.0
+shadow_enabled = true
+
+[node name="Point_013" parent="." index="19" unique_id=1820779769]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 29.970991, 9.699621, -16.276817)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Point_014" parent="." index="20" unique_id=152771242]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_015" parent="." index="21" unique_id=1537748983]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_016" parent="." index="22" unique_id=1883505274]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_017" parent="." index="23" unique_id=649556755]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 79.87893, 7.2776165, -32.924232)
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_018" parent="." index="24" unique_id=828628243]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_019" parent="." index="25" unique_id=153665782]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_020" parent="." index="26" unique_id=1077503264]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_021" parent="." index="27" unique_id=64396098]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_022" parent="." index="28" unique_id=761125749]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_023" parent="." index="29" unique_id=1344861477]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_024" parent="." index="30" unique_id=38734871]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_025" parent="." index="31" unique_id=358862100]
+light_energy = 100.0
+shadow_enabled = true
+
+[node name="Point_026" parent="." index="32" unique_id=531417919]
+shadow_enabled = true
+
+[node name="Point_027" parent="." index="33" unique_id=232215613]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 107.91954, 6.6197567, -19.670769)
+visible = false
+shadow_enabled = true
+
+[node name="Point_028" parent="." index="34" unique_id=1044658727]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 81.92, 6.62, -19.6)
+visible = false
+shadow_enabled = true
+
+[node name="Point_029" parent="." index="35" unique_id=770868658]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 58.91954, 6.6197567, -18.01101)
+visible = false
+shadow_enabled = true
+
+[node name="Point_030" parent="." index="36" unique_id=1309244777]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 137.91954, 6.6197567, -0.15756416)
+visible = false
+shadow_enabled = true
+
+[node name="Point_031" parent="." index="37" unique_id=1107244974]
+visible = false
+shadow_enabled = true
+
+[node name="Point_032" parent="." index="38" unique_id=643047236]
+transform = Transform3D(0.99998754, 0.0045272275, 0.002117555, -0.0020976218, -0.004403127, 0.99998814, 0.0045364974, -0.9999801, -0.0043935757, 81.91954, 6.6197567, 17.960876)
+visible = false
+shadow_enabled = true
+
+[node name="Point_033" parent="." index="39" unique_id=1511950932]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 58.91954, 6.6197567, 17.453688)
+visible = false
+shadow_enabled = true
+
+[node name="Point_034" parent="." index="40" unique_id=1082742393]
+visible = false
+shadow_enabled = true
