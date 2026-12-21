@@ -1,8 +1,23 @@
 [gd_scene format=3 uid="uid://ditkffiefohae"]
 
 [ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://dphtfbwxp23yj" path="res://Textures/181029_r33097.jpg" id="1_jjvhh"]
 [ext_resource type="Shader" uid="uid://bcw7m1sawq5tx" path="res://Scripts/eye_pass.gdshader" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://djav2x0u6nnvt" path="res://Textures/Segantini_-_Midday_in_the_Alps,_1891.jpg" id="2_21xkr"]
+[ext_resource type="Texture2D" uid="uid://cqppbsa3u3mft" path="res://Textures/Vincent_van_Gogh_1853-1890_Cafeterras_bij_nacht_place_du_Forum_Kroller-Muller_Museum_Otterlo_23-8-2016_13-35-40.jpg" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://cuteanj5yq5ts" path="res://Scripts/shaderPass.gd" id="3_8gbba"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kry3j"]
+albedo_texture = ExtResource("1_jjvhh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_344ge"]
+albedo_texture = ExtResource("2_21xkr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynf5e"]
+albedo_texture = ExtResource("3_6bp64")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21xkr"]
+albedo_texture = ExtResource("1_jjvhh")
 
 [sub_resource type="BoxMesh" id="BoxMesh_8gbba"]
 size = Vector3(11.639648, 0.42089844, 11.742737)
@@ -27,21 +42,63 @@ shader_parameter/rodAmount = 1.0
 
 [node name="Main" type="Node3D" unique_id=1576277524]
 
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=625170740]
+transform = Transform3D(5.58, 0, 0, 0, -2.4390954e-07, -5.58, 0, 5.58, -2.4390954e-07, 3.437889, 2.914484, 0.5218036)
+material_override = SubResource("StandardMaterial3D_kry3j")
+size = Vector3(0.1, 1, 0.678)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1645335196]
+transform = Transform3D(3.98, 0, 0, 0, -1.7397133e-07, -3.98, 0, 3.98, -1.7397133e-07, 3.437889, 2.914484, 12.6488)
+material_override = SubResource("StandardMaterial3D_344ge")
+size = Vector3(0.1, 1, 1.085)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=625744375]
+transform = Transform3D(3.98, 0, 0, 0, -1.7397133e-07, -3.98, 0, 3.98, -1.7397133e-07, 3.437889, 2.914484, 24.466698)
+material_override = SubResource("StandardMaterial3D_ynf5e")
+size = Vector3(0.1, 1, 1.246)
+
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=900580166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1899347, -0.31497705, -0.096277654)
+use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=606088912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.723816, 0, 17.836609)
 use_collision = true
 size = Vector3(27.487915, 0.47802734, 49.098267)
 
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=218729950]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 7.070771, 0, 17.836609)
+use_collision = true
+size = Vector3(27.487915, 0.47802734, 49.098267)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1523155730]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -20.405308, 0, 17.836609)
+use_collision = true
+size = Vector3(27.487915, 0.47802734, 49.098267)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1779158813]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -14.405307, 0, -7.1633906)
+use_collision = true
+size = Vector3(27.487915, 0.47802734, 49.098267)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=373662409]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -14.405307, 0, 28.836609)
+use_collision = true
+size = Vector3(27.487915, 0.47802734, 49.098267)
+
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1884807099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 2.3946533, -5.1536255)
+material_override = SubResource("StandardMaterial3D_21xkr")
 use_collision = true
 size = Vector3(19.902954, 5.267334, 3.1177979)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1579153129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 2.3946533, 6.8463745)
+use_collision = true
+size = Vector3(19.902954, 5.267334, 3.1177979)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=546535409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 2.3946533, 18.846375)
 use_collision = true
 size = Vector3(19.902954, 5.267334, 3.1177979)
 
@@ -55,10 +112,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16971838, 1.649066, -0.265
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1451244893]
 material = SubResource("ShaderMaterial_kry3j")
-offset_right = 1920.0
-offset_bottom = 1280.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+offset_transform_enabled = true
 script = ExtResource("3_8gbba")
 scene_bright = 0.35
 cone_rod_weight = 1.0

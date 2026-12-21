@@ -24,6 +24,8 @@ var _time := 0.0
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+
 
 	_mat = ShaderMaterial.new()
 	_mat.shader = EYE_SHADER
@@ -33,7 +35,8 @@ func _process(delta: float) -> void:
 	_time += delta
 	# Pushed every frame so changes made in the Inspector or from code show up live.
 	_mat.set_shader_parameter("opacity", opacity)
-	_mat.set_shader_parameter("resolution", get_viewport_rect().size)
+	_mat.set_shader_parameter("resolution", DisplayServer.window_get_size())
+	size = DisplayServer.window_get_size()
 	_mat.set_shader_parameter("cellTex", cell_texture)
 	_mat.set_shader_parameter("iTime", _time)
 	_mat.set_shader_parameter("sceneBright", scene_bright)
