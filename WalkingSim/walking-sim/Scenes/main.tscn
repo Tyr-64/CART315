@@ -1,14 +1,50 @@
 [gd_scene format=3 uid="uid://cr6s707dc5265"]
 
+[ext_resource type="Shader" uid="uid://bcw7m1sawq5tx" path="res://Scripts/eye_pass.gdshader" id="1_d1ilt"]
 [ext_resource type="Script" uid="uid://c1v4tbk2vrbeu" path="res://Scripts/color_rect.gd" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://chb5iwwlhfkum" path="res://Scripts/3dButton.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://rs0rci1c0m1d" path="res://Scenes/metro.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://dhrc2t4llqgxa" path="res://Scripts/shaderPass.gd" id="2_d1ilt"]
 [ext_resource type="Script" uid="uid://can58rbncok8" path="res://Scripts/stairExit.gd" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://c8s0ptu3r8cq4" path="res://Scripts/csg_combiner_3d.gd" id="4_6bp64"]
 [ext_resource type="Script" uid="uid://beei6kkmlhdga" path="res://Scripts/player_anim.gd" id="7_344ge"]
 [ext_resource type="Script" uid="uid://diubulo4hykj7" path="res://Scripts/train_anim.gd" id="8_ynf5e"]
 [ext_resource type="Script" uid="uid://bpr4mrxjx6cy4" path="res://Scripts/fades.gd" id="9_ynf5e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6iyac"]
+shader = ExtResource("1_d1ilt")
+shader_parameter/opacity = 1.0
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/iTime = 0.0
+shader_parameter/sceneBright = 0.5
+shader_parameter/coneRodWeight = 0.0
+shader_parameter/coneScale = 0.5
+shader_parameter/rodScale = 0.5
+shader_parameter/foveaSize = 0.5
+shader_parameter/deut = 0.0
+shader_parameter/protan = 0.0
+shader_parameter/tritan = 0.0
+shader_parameter/coneAmount = 1.0
+shader_parameter/rodAmount = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynf5e"]
+shader = ExtResource("1_d1ilt")
+shader_parameter/opacity = 1.0
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/iTime = 0.0
+shader_parameter/sceneBright = 0.5
+shader_parameter/coneRodWeight = 0.0
+shader_parameter/coneScale = 0.5
+shader_parameter/rodScale = 0.5
+shader_parameter/foveaSize = 0.5
+shader_parameter/deut = 0.0
+shader_parameter/protan = 0.0
+shader_parameter/tritan = 0.0
+shader_parameter/coneAmount = 1.0
+shader_parameter/rodAmount = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d1ilt"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_sxki6"]
 size = Vector3(0.6858139, 1.9785156, 1.4392395)
@@ -169,6 +205,21 @@ _data = {
 }
 
 [node name="Main" type="Node3D" unique_id=699816152]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=548860328]
+material = SubResource("ShaderMaterial_6iyac")
+offset_right = 1920.0
+offset_bottom = 1280.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_d1ilt")
+cone_rod_weight = 0.727
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514054411]
+visible = false
+material = SubResource("ShaderMaterial_ynf5e")
+position = Vector2(71.13, 77)
+texture = SubResource("ViewportTexture_d1ilt")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1812528522]
 transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 69.46557, 2.7331815, -44.07908)
