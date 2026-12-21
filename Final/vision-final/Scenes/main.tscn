@@ -16,8 +16,18 @@ albedo_texture = ExtResource("2_21xkr")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynf5e"]
 albedo_texture = ExtResource("3_6bp64")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hptm8"]
+albedo_color = Color(0.20703125, 0.12194992, 0, 1)
+clearcoat_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fdnlq"]
+albedo_color = Color(0.23046875, 0.23046875, 0.23046875, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21xkr"]
 albedo_texture = ExtResource("1_jjvhh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iyac"]
+albedo_color = Color(0.036988527, 0.2578125, 0.06765851, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8gbba"]
 size = Vector3(11.639648, 0.42089844, 11.742737)
@@ -65,11 +75,19 @@ use_collision = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.723816, 0, 17.836609)
 use_collision = true
 size = Vector3(27.487915, 0.47802734, 49.098267)
+material = SubResource("StandardMaterial3D_hptm8")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=373158141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.723816, 8.977207, 17.836609)
+use_collision = true
+size = Vector3(27.487915, 0.47802734, 49.098267)
+material = SubResource("StandardMaterial3D_hptm8")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=218729950]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 7.070771, 0, 17.836609)
 use_collision = true
 size = Vector3(27.487915, 0.47802734, 49.098267)
+material = SubResource("StandardMaterial3D_fdnlq")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1523155730]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -20.405308, 0, 17.836609)
@@ -87,20 +105,23 @@ use_collision = true
 size = Vector3(27.487915, 0.47802734, 49.098267)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1884807099]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 2.3946533, -5.1536255)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 4.9346924, -5.1536255)
 material_override = SubResource("StandardMaterial3D_21xkr")
 use_collision = true
-size = Vector3(19.902954, 5.267334, 3.1177979)
+size = Vector3(19.902954, 10.347412, 3.1177979)
+material = SubResource("StandardMaterial3D_6iyac")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1579153129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 2.3946533, 6.8463745)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 4.7139893, 6.8463745)
 use_collision = true
-size = Vector3(19.902954, 5.267334, 3.1177979)
+size = Vector3(19.902954, 9.906006, 3.1177979)
+material = SubResource("StandardMaterial3D_6iyac")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=546535409]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 2.3946533, 18.846375)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9313354, 4.9761963, 18.846375)
 use_collision = true
-size = Vector3(19.902954, 5.267334, 3.1177979)
+size = Vector3(19.902954, 10.43042, 3.1177979)
+material = SubResource("StandardMaterial3D_6iyac")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1745741111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9020009, -0.25580192, -0.99922514)
@@ -116,12 +137,109 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 offset_transform_enabled = true
 script = ExtResource("3_8gbba")
-scene_bright = 0.35
+scene_bright = 1.0
 cone_rod_weight = 1.0
+cone_scale = 0.282
 fovea_size = 9.045
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=247645706]
 environment = SubResource("Environment_8gbba")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=738317823]
-transform = Transform3D(0.71098447, 0.47043654, -0.52267635, 0.37404156, 0.37641054, 0.84758955, 0.59547794, -0.7981257, 0.091659226, -2.6714597, 5.8580413, 0)
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1492905043]
+transform = Transform3D(0.033267517, 0.9342969, -0.35494027, 0.007445828, 0.35489526, 0.93487644, 0.99941874, -0.03374384, 0.00484987, 2.5577307, 5.2251306, 0.6570382)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 5.125726
+spot_angle = 63.480103
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1535094002]
+transform = Transform3D(0.033267517, 0.9342969, -0.35494027, 0.007445828, 0.35489526, 0.93487644, 0.99941874, -0.03374384, 0.00484987, 2.5577307, 5.5445533, 12.789597)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 5.125726
+spot_angle = 63.480103
+
+[node name="SpotLight3D7" type="SpotLight3D" parent="." unique_id=1156469454]
+transform = Transform3D(0.033790402, 0.9993803, -0.009862169, -0.004514078, 0.010020316, 0.9999396, 0.99941874, -0.033743843, 0.0048498716, -4.101633, 5.8202624, 12.789597)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 9.772846
+spot_angle = 54.30041
+
+[node name="SpotLight3D13" type="SpotLight3D" parent="." unique_id=1038982937]
+transform = Transform3D(0.023072151, 0.56478477, -0.8249157, 0.025096696, 0.8245481, 0.565235, 0.99941885, -0.03374385, 0.0048498726, -3.268662, 5.8202624, 12.789597)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 6.2
+shadow_enabled = true
+shadow_reverse_cull_face = true
+spot_range = 9.772846
+spot_angle = 42.96435
+
+[node name="SpotLight3D14" type="SpotLight3D" parent="." unique_id=27080767]
+transform = Transform3D(0.02307215, 0.56478477, -0.8249157, 0.025096692, 0.8245481, 0.565235, 0.99941874, -0.033743843, 0.0048498684, -3.268662, 5.8202624, 0.5026932)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 6.2
+shadow_enabled = true
+shadow_reverse_cull_face = true
+spot_range = 9.772846
+spot_angle = 42.96435
+
+[node name="SpotLight3D15" type="SpotLight3D" parent="." unique_id=1870549859]
+transform = Transform3D(0.02307215, 0.56478477, -0.8249157, 0.025096692, 0.8245481, 0.565235, 0.99941874, -0.033743843, 0.0048498684, -3.268662, 5.8202624, 24.698383)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 6.2
+shadow_enabled = true
+shadow_reverse_cull_face = true
+spot_range = 9.772846
+spot_angle = 42.96435
+
+[node name="SpotLight3D8" type="SpotLight3D" parent="." unique_id=1607980834]
+transform = Transform3D(0.033790402, 0.9993803, -0.009862169, -0.004514078, 0.010020316, 0.9999396, 0.99941874, -0.033743843, 0.0048498716, -14.60486, 5.8202624, 12.789597)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 9.772846
+spot_angle = 54.30041
+
+[node name="SpotLight3D9" type="SpotLight3D" parent="." unique_id=1518942249]
+transform = Transform3D(0.033790402, 0.9993803, -0.009862169, -0.004514078, 0.010020316, 0.9999396, 0.99941874, -0.033743843, 0.0048498716, -4.101633, 5.8202624, 0.52528477)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 9.772846
+spot_angle = 54.30041
+
+[node name="SpotLight3D10" type="SpotLight3D" parent="." unique_id=2114329494]
+transform = Transform3D(0.033790402, 0.9993803, -0.009862169, -0.004514078, 0.010020316, 0.9999396, 0.99941874, -0.033743843, 0.0048498716, -14.60486, 5.8202624, 0.52528477)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 9.772846
+spot_angle = 54.30041
+
+[node name="SpotLight3D11" type="SpotLight3D" parent="." unique_id=1385596136]
+transform = Transform3D(0.033790402, 0.9993803, -0.009862169, -0.004514078, 0.010020316, 0.9999396, 0.99941874, -0.033743843, 0.0048498716, -4.101633, 5.8202624, 24.723522)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 9.772846
+spot_angle = 54.30041
+
+[node name="SpotLight3D12" type="SpotLight3D" parent="." unique_id=828655850]
+transform = Transform3D(0.033790402, 0.9993803, -0.009862169, -0.004514078, 0.010020316, 0.9999396, 0.99941874, -0.033743843, 0.0048498716, -14.60486, 5.8202624, 24.723522)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 9.772846
+spot_angle = 54.30041
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=2041490302]
+transform = Transform3D(0.033267517, 0.9342969, -0.35494027, 0.007445828, 0.35489526, 0.93487644, 0.99941874, -0.03374384, 0.00484987, 2.5577307, 5.614355, 24.263222)
+light_color = Color(0.95703125, 0.86857355, 0.80975527, 1)
+light_energy = 11.769
+shadow_enabled = true
+spot_range = 5.125726
+spot_angle = 63.480103
