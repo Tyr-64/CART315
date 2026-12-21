@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cui4xq5rg51hm" path="res://Textures/editedMorisot.jpg" id="3_hptm8"]
 [ext_resource type="Texture2D" uid="uid://ocotbwdm8dja" path="res://Textures/SegantiniEDITED_-_Midday_in_the_Alps,_1891.jpg" id="4_344ge"]
 [ext_resource type="Texture2D" uid="uid://b4mqjy1n8rn6c" path="res://Textures/VincentEDITED_van_Gogh_1853-1890_Cafeterras_bij_nacht_place_du_Forum_Kroller-Muller_Museum_Otterlo_23-8-2016_13-35-40.jpg" id="7_d1ilt"]
+[ext_resource type="Script" uid="uid://cn1d3l5nidw40" path="res://Scripts/refPic.gd" id="11_d1ilt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kry3j"]
 albedo_texture = ExtResource("1_jjvhh")
@@ -277,3 +278,24 @@ light_energy = 11.769
 shadow_enabled = true
 spot_range = 6.9737077
 spot_angle = 50.97389
+
+[node name="P1" type="Sprite2D" parent="." unique_id=201922101]
+position = Vector2(640, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_jjvhh")
+flip_h = true
+script = ExtResource("11_d1ilt")
+
+[node name="P2" type="Sprite2D" parent="." unique_id=1037910769]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_21xkr")
+script = ExtResource("11_d1ilt")
+
+[node name="P3" type="Sprite2D" parent="." unique_id=513972432]
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("3_6bp64")
+script = ExtResource("11_d1ilt")
+
+[connection signal="view" from="Player" to="P1" method="_on_player_view"]
+[connection signal="view" from="Player" to="P2" method="_on_player_view"]
+[connection signal="view" from="Player" to="P3" method="_on_player_view"]
