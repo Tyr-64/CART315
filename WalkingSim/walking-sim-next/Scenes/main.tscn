@@ -1,0 +1,534 @@
+[gd_scene format=3 uid="uid://dx01vqdf100d6"]
+
+[ext_resource type="Shader" uid="uid://bcw7m1sawq5tx" path="res://Scripts/eye_pass.gdshader" id="1_d1ilt"]
+[ext_resource type="Script" uid="uid://chb5iwwlhfkum" path="res://Scripts/3dButton.gd" id="2_6iyac"]
+[ext_resource type="Script" uid="uid://c1v4tbk2vrbeu" path="res://Scripts/color_rect.gd" id="3_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="4_jkdf5"]
+[ext_resource type="Script" uid="uid://c8s0ptu3r8cq4" path="res://Scripts/csg_combiner_3d.gd" id="5_wsu2k"]
+[ext_resource type="PackedScene" uid="uid://rs0rci1c0m1d" path="res://Scenes/metro.tscn" id="6_k12tt"]
+[ext_resource type="Script" uid="uid://can58rbncok8" path="res://Scripts/stairExit.gd" id="7_h1bgf"]
+[ext_resource type="Script" uid="uid://beei6kkmlhdga" path="res://Scripts/player_anim.gd" id="8_b3802"]
+[ext_resource type="Script" uid="uid://diubulo4hykj7" path="res://Scripts/train_anim.gd" id="9_fevyy"]
+[ext_resource type="Script" uid="uid://bpr4mrxjx6cy4" path="res://Scripts/fades.gd" id="10_hibaj"]
+[ext_resource type="Script" uid="uid://50w7yk5j8fwl" path="res://Scripts/cylinder_anim.gd" id="10_jkdf5"]
+[ext_resource type="Script" uid="uid://bi6i17qqmm8p2" path="res://Scripts/shape.gd" id="11_pdsj5"]
+[ext_resource type="Script" uid="uid://igvsmksxua0c" path="res://Scripts/triangle_anim.gd" id="11_wsu2k"]
+[ext_resource type="Script" uid="uid://dkh3nlx30n4bq" path="res://Scripts/torus_anim.gd" id="12_k12tt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynf5e"]
+shader = ExtResource("1_d1ilt")
+shader_parameter/opacity = 1.0
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/iTime = 0.0
+shader_parameter/sceneBright = 0.5
+shader_parameter/coneRodWeight = 0.0
+shader_parameter/coneScale = 0.5
+shader_parameter/rodScale = 0.5
+shader_parameter/foveaSize = 0.5
+shader_parameter/deut = 0.0
+shader_parameter/protan = 0.0
+shader_parameter/tritan = 0.0
+shader_parameter/coneAmount = 1.0
+shader_parameter/rodAmount = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d1ilt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sxki6"]
+size = Vector3(0.6858139, 1.9785156, 1.4392395)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
+albedo_color = Color(0.8699189, 0.07733031, 0.16167721, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21xkr"]
+size = Vector3(1.3059196, 0.67333984, 0.55997086)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bo1nx"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8gbba"]
+sky_material = SubResource("ProceduralSkyMaterial_bo1nx")
+
+[sub_resource type="Environment" id="Environment_jjvhh"]
+background_mode = 2
+sky = SubResource("Sky_8gbba")
+ambient_light_sky_contribution = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxki6"]
+size = Vector3(11.768555, 17.238464, 10.517334)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gbba"]
+size = Vector3(25.333252, 17.800873, 48.030457)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjvhh"]
+size = Vector3(6.8173065, 17.800873, 14.020077)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_25a0o"]
+size = Vector3(7.56721, 17.800873, 7.8672557)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynf5e"]
+size = Vector3(14.502892, 5.7195053, 3.7335348)
+
+[sub_resource type="Animation" id="Animation_21xkr"]
+resource_name = "PlayerOnTrain"
+length = 10.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 16.73568, 3.2090569, -6.1230884, 10, 1, 177.53542, 3.2090569, -6.123089)
+
+[sub_resource type="Animation" id="Animation_6bp64"]
+resource_name = "RESET"
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -14.702747, 3.4425755, 11.791912)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6bp64"]
+_data = {
+&"PlayerOnTrain": SubResource("Animation_21xkr"),
+&"RESET": SubResource("Animation_6bp64")
+}
+
+[sub_resource type="Animation" id="Animation_344ge"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Cylinder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 43.329124, 0.93397355, -33.158737)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CSGCombiner3D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Triangle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 135.42975, 0, -74.32639)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Torus")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 177.22481, 0.76270545, -41.323517)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Torus")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.5526464, 0, 0, 0.83341587)
+
+[sub_resource type="Animation" id="Animation_e3clt"]
+resource_name = "TrainEnd"
+length = 10.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCombiner3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 10, 1, 160.89311, 0, 0)
+
+[sub_resource type="Animation" id="Animation_lqxgo"]
+resource_name = "cylinderEnd"
+length = 10.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Cylinder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 16.21733, 3.2531085, -3.3175526, 10, 1, 180.2772, 3.2531085, -3.3175526)
+
+[sub_resource type="Animation" id="Animation_ogymx"]
+resource_name = "cylinderToTrain"
+length = 0.19999999999999998
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Cylinder")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 43.329124, 0.93397355, -33.158737, 0.2, 1, 16.301159, 3.2093148, -3.3064346)
+
+[sub_resource type="Animation" id="Animation_uyl65"]
+resource_name = "torusEnd"
+length = 10.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Torus")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 18.118868, 2.426136, -3.306435, 10, 1, 180.43651, 2.426136, -3.3064346)
+
+[sub_resource type="Animation" id="Animation_yoh5q"]
+resource_name = "torusToTrain"
+length = 0.19999999999999998
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Torus")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 177.22481, 0.9893321, -41.323517, 0.2, 1, 18.118866, 2.426136, -3.3064346)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Torus")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.5526464, 0, 0, 0.83341587, 0.2, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_esx55"]
+resource_name = "triangleEnd"
+length = 10.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Triangle")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 20.245445, 3.3149667, -3.4712796, 10, 1, 181.83669, 3.3149667, -3.471283)
+
+[sub_resource type="Animation" id="Animation_uvpcv"]
+resource_name = "triangleToTrain"
+length = 0.19999999999999998
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Triangle")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 135.42975, 0, -74.32639, 0.16666667, 1, 20.245445, 3.3149667, -3.4712796)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hptm8"]
+_data = {
+&"RESET": SubResource("Animation_344ge"),
+&"TrainExit": SubResource("Animation_e3clt"),
+&"cylinderEnd": SubResource("Animation_lqxgo"),
+&"cylinderToTrain": SubResource("Animation_ogymx"),
+&"torusEnd": SubResource("Animation_uyl65"),
+&"torusToTrain": SubResource("Animation_yoh5q"),
+&"triangleEnd": SubResource("Animation_esx55"),
+&"triangleToTrain": SubResource("Animation_uvpcv")
+}
+
+[sub_resource type="Animation" id="Animation_hptm8"]
+resource_name = "FadeBlack"
+length = 1.4666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6iyac"]
+resource_name = "FadeWhite"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fdnlq"]
+resource_name = "LongFadeBlack"
+length = 6.5217
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.0333333, 6.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d1ilt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Screen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6iyac"]
+_data = {
+&"FadeBlack": SubResource("Animation_hptm8"),
+&"FadeWhite": SubResource("Animation_6iyac"),
+&"LongFadeBlack": SubResource("Animation_fdnlq"),
+&"RESET": SubResource("Animation_d1ilt")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2xtxa"]
+albedo_color = Color(0, 0.24567914, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_wvfhg"]
+material = SubResource("StandardMaterial3D_2xtxa")
+size = Vector3(1.92, 2.93, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ep0b"]
+albedo_color = Color(0.08625746, 1, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_gxj34"]
+material = SubResource("StandardMaterial3D_5ep0b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_to20p"]
+albedo_color = Color(1, 0, 0.74172497, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4b73q"]
+material = SubResource("StandardMaterial3D_to20p")
+
+[node name="Main" type="Node3D" unique_id=699816152]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514054411]
+visible = false
+material = SubResource("ShaderMaterial_ynf5e")
+position = Vector2(71.13, 77)
+texture = SubResource("ViewportTexture_d1ilt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1812528522]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 69.46557, 2.7331815, -44.07908)
+mesh = SubResource("BoxMesh_sxki6")
+
+[node name="Switch" type="MeshInstance3D" parent="." unique_id=29344288]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 69.679504, 3.0838408, -44.087532)
+material_override = SubResource("StandardMaterial3D_jjvhh")
+mesh = SubResource("BoxMesh_21xkr")
+script = ExtResource("2_6iyac")
+
+[node name="Screen" type="ColorRect" parent="." unique_id=1836535631]
+offset_left = -284.0
+offset_top = -129.0
+offset_right = 2261.0
+offset_bottom = 1232.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("3_fdnlq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=802411769]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=182391663]
+environment = SubResource("Environment_jjvhh")
+
+[node name="Player" parent="." unique_id=778994404 instance=ExtResource("4_jkdf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.702747, 3.4425755, 11.791912)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1317132411]
+use_collision = true
+script = ExtResource("5_wsu2k")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1285345732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.358206, 1.7341614, -4.3745537)
+size = Vector3(18.568207, 1, 7.0025024)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1300755190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.358206, 7.531934, -4.3745537)
+size = Vector3(18.568207, 1, 7.0025024)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=207677050]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 12.81776, 4.5415425, -7.358224)
+size = Vector3(7.487316, 1, 7.0025024)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2043460965]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 9.316156, 4.5415425, -4.4269924)
+size = Vector3(6.736514, 1, 7.0025024)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2045801633]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 27.427807, 4.5415425, -4.4269924)
+size = Vector3(6.736514, 1, 7.0025024)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2008884531]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 24.471142, 4.5415425, -7.358224)
+size = Vector3(6.299816, 1, 7.0025024)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=697199930]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 18.358206, 4.5415425, -1.3844461)
+size = Vector3(18.568207, 1, 7.0025024)
+
+[node name="metro" parent="." unique_id=266853327 instance=ExtResource("6_k12tt")]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1180636003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.159569)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_h1bgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1361932990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.248383, 10.94553, 16.601114)
+shape = SubResource("BoxShape3D_sxki6")
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=1734017829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.94292, -48.645267, -4.220463)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_h1bgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=550985639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.911713, 11.226734, 0.49780273)
+shape = SubResource("BoxShape3D_8gbba")
+
+[node name="Area3D3" type="Area3D" parent="." unique_id=1214727793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.718216, 9.2687, -57.69495)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_h1bgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D3" unique_id=2017757802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.725655, -5.7664604, 13.559025)
+shape = SubResource("BoxShape3D_jjvhh")
+
+[node name="CylinderPickup" type="Area3D" parent="." unique_id=1967334744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.93368, 2.1365385, -34.438377)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_h1bgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CylinderPickup" unique_id=721113812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8002052, -1.4563427, 1.1576729)
+shape = SubResource("BoxShape3D_25a0o")
+
+[node name="TrianglePickup" type="Area3D" parent="." unique_id=648463630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.31296, 2.1365385, -72.930725)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_h1bgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrianglePickup" unique_id=465263679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8002014, -1.4563427, 0.2617035)
+shape = SubResource("BoxShape3D_25a0o")
+
+[node name="TorusPickup" type="Area3D" parent="." unique_id=250754417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.50748, 2.1365385, -42.08981)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_h1bgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TorusPickup" unique_id=1438757878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8002052, -1.4563427, 1.1576729)
+shape = SubResource("BoxShape3D_25a0o")
+
+[node name="Area3D4" type="Area3D" parent="." unique_id=1304717425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.939636, 8.98572, -11.73386)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_h1bgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D4" unique_id=1566385586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.882862, -5.598381, 8.415754)
+shape = SubResource("BoxShape3D_ynf5e")
+
+[node name="PlayerAnim" type="AnimationPlayer" parent="." unique_id=245940066]
+libraries/ = SubResource("AnimationLibrary_6bp64")
+script = ExtResource("8_b3802")
+
+[node name="TrainAnim" type="AnimationPlayer" parent="." unique_id=1333528750]
+root_node = NodePath("../PlayerAnim")
+libraries/ = SubResource("AnimationLibrary_hptm8")
+script = ExtResource("9_fevyy")
+
+[node name="CylinderAnim" type="AnimationPlayer" parent="." unique_id=532912848]
+root_node = NodePath("../PlayerAnim")
+libraries/ = SubResource("AnimationLibrary_hptm8")
+script = ExtResource("10_jkdf5")
+
+[node name="TriangleAnim" type="AnimationPlayer" parent="." unique_id=1483869135]
+root_node = NodePath("../PlayerAnim")
+libraries/ = SubResource("AnimationLibrary_hptm8")
+script = ExtResource("11_wsu2k")
+
+[node name="TorusAnim" type="AnimationPlayer" parent="." unique_id=1861074353]
+root_node = NodePath("../PlayerAnim")
+libraries/ = SubResource("AnimationLibrary_hptm8")
+script = ExtResource("12_k12tt")
+
+[node name="Fades" type="AnimationPlayer" parent="." unique_id=1343419113]
+root_node = NodePath("../Area3D4")
+libraries/ = SubResource("AnimationLibrary_6iyac")
+script = ExtResource("10_hibaj")
+
+[node name="Triangle" type="MeshInstance3D" parent="." unique_id=757089773]
+transform = Transform3D(0.9540979, 0, 0.2994949, 0, 1, 0, -0.2994949, 0, 0.9540979, 135.42975, 0, -74.32639)
+mesh = SubResource("PrismMesh_wvfhg")
+script = ExtResource("11_pdsj5")
+
+[node name="Torus" type="MeshInstance3D" parent="." unique_id=814934347]
+transform = Transform3D(1, 0, 0, 0, 0.38916385, -0.92116857, 0, 0.92116857, 0.38916385, 177.22481, 0.76270545, -41.323517)
+mesh = SubResource("TorusMesh_gxj34")
+script = ExtResource("11_pdsj5")
+
+[node name="Cylinder" type="MeshInstance3D" parent="." unique_id=1585133071]
+transform = Transform3D(0.07440492, -0.013580256, 0.9971357, 0.02302391, 0.999664, 0.011896682, -0.9969622, 0.022072554, 0.07469263, 43.329124, 0.93397355, -33.158737)
+mesh = SubResource("CylinderMesh_4b73q")
+script = ExtResource("11_pdsj5")
+
+[node name="Label" type="Label" parent="." unique_id=316560445]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "W A S D + Space
+F = Flashlight"
+
+[connection signal="body_entered" from="Area3D" to="Player" method="_on_area_3d_body_entered" binds= [0]]
+[connection signal="body_entered" from="Area3D" to="Fades" method="_on_area_3d_body_entered" binds= [0]]
+[connection signal="body_entered" from="Area3D2" to="Player" method="_on_area_3d_body_entered" binds= [1]]
+[connection signal="body_entered" from="Area3D2" to="Fades" method="_on_area_3d_body_entered" binds= [1]]
+[connection signal="body_entered" from="Area3D3" to="Switch" method="_on_area_3d_3_body_entered"]
+[connection signal="body_entered" from="Area3D3" to="Player" method="_on_area_3d_body_entered" binds= [2]]
+[connection signal="body_entered" from="CylinderPickup" to="CylinderAnim" method="_on_cylinder_pickup_body_entered"]
+[connection signal="body_entered" from="TrianglePickup" to="TriangleAnim" method="_on_triangle_pickup_body_entered"]
+[connection signal="body_entered" from="TorusPickup" to="TorusAnim" method="_on_torus_pickup_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="PlayerAnim" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="TrainAnim" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="CylinderAnim" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="TriangleAnim" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="TorusAnim" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D4" to="Fades" method="_on_area_3d_body_entered" binds= [3]]

@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://di1x8qntxstle"]
+
+[ext_resource type="Texture2D" uid="uid://bpehs1s622271" path="res://textures/guyconcordia.jpg" id="1_fr0rd"]
+
+[resource]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_texture = ExtResource("1_fr0rd")
+roughness = 0.5
+texture_filter = 2
+metadata/extras = {
+"anvil_material_schema_version": 1.0,
+"anvil_primary_image": {
+"name": "guyconcordia.jpg",
+"type": "Image"
+}
+}
+metadata/_gltf_primary_texture_coord = 0
