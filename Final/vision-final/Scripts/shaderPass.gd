@@ -30,7 +30,7 @@ func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = EYE_SHADER
 	material = _mat
-	_mat.set_shader_parameter("resolution", DisplayServer.window_get_size())
+	_mat.set_shader_parameter("resolution", get_viewport_rect().size)
 	size = DisplayServer.window_get_size()
 	_mat.set_shader_parameter("opacity", opacity)
 
