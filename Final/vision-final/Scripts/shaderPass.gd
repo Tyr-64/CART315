@@ -5,7 +5,6 @@ extends ColorRect
 
 const EYE_SHADER := preload("res://Scripts/eye_pass.gdshader")
 
-@export var cell_texture: Texture2D
 @export_range(0.0, 1.0) var opacity := 1.0
 @export_range(0.0, 1.0) var scene_bright := 0.5
 @export_range(0.0, 1.0) var cone_rod_weight := 0.0
@@ -24,21 +23,17 @@ var _time := 0.0
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
 	
 
 
 	_mat = ShaderMaterial.new()
 	_mat.shader = EYE_SHADER
 	material = _mat
-
-func _process(delta: float) -> void:
-	_time += delta
-	# Pushed every frame so changes made in the Inspector or from code show up live.
-	_mat.set_shader_parameter("opacity", opacity)
 	_mat.set_shader_parameter("resolution", DisplayServer.window_get_size())
 	size = DisplayServer.window_get_size()
-	_mat.set_shader_parameter("cellTex", cell_texture)
-	_mat.set_shader_parameter("iTime", _time)
+	_mat.set_shader_parameter("opacity", opacity)
+
 	_mat.set_shader_parameter("sceneBright", scene_bright)
 	_mat.set_shader_parameter("coneRodWeight", cone_rod_weight)
 	_mat.set_shader_parameter("coneScale", cone_scale)
@@ -49,3 +44,8 @@ func _process(delta: float) -> void:
 	_mat.set_shader_parameter("tritan", tritan)
 	_mat.set_shader_parameter("coneAmount", cone_amount)
 	_mat.set_shader_parameter("rodAmount", rod_amount)
+
+func _process(delta: float) -> void:
+	_time += delta
+	_mat.set_shader_parameter("iTime", _time)
+	# Pushed every frame so changes made in the Inspector or from code show up live.

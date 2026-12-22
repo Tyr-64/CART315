@@ -5,8 +5,8 @@ signal thief
 
 @export var texture_a: Texture2D            
 @export var texture_b: Texture2D            
-@export var min_delay := 15.0
-@export var max_delay := 40.0
+@export var min_delay := 18.0
+@export var max_delay := 120.0
 
 var swapped := false
 var _mat: StandardMaterial3D
@@ -38,3 +38,9 @@ func _swap() -> void:
 	await get_tree().create_timer(2.0).timeout
 	_mat.albedo_texture = texture_b
 	texture_swapped.emit()
+
+
+func _on_p_1_caught() -> void:
+	swapped = false
+	_mat.albedo_texture = texture_a
+	countdown()

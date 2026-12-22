@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ct4kv4adiw2ff" path="res://Scripts/area_3d.gd" id="1_6iyac"]
 [ext_resource type="PackedScene" uid="uid://08lpxayjrn7a" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Texture2D" uid="uid://dphtfbwxp23yj" path="res://Textures/181029_r33097.jpg" id="1_jjvhh"]
+[ext_resource type="Script" uid="uid://cnrbnacs47aw1" path="res://Scripts/score.gd" id="1_jkdf5"]
+[ext_resource type="Script" uid="uid://c0b5cjbs218ub" path="res://Scripts/game_over.gd" id="1_wsu2k"]
 [ext_resource type="Shader" uid="uid://bcw7m1sawq5tx" path="res://Scripts/eye_pass.gdshader" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://djav2x0u6nnvt" path="res://Textures/Segantini_-_Midday_in_the_Alps,_1891.jpg" id="2_21xkr"]
 [ext_resource type="Texture2D" uid="uid://cqppbsa3u3mft" path="res://Textures/Vincent_van_Gogh_1853-1890_Cafeterras_bij_nacht_place_du_Forum_Kroller-Muller_Museum_Otterlo_23-8-2016_13-35-40.jpg" id="3_6bp64"]
@@ -13,6 +15,19 @@
 [ext_resource type="Texture2D" uid="uid://b4mqjy1n8rn6c" path="res://Textures/VincentEDITED_van_Gogh_1853-1890_Cafeterras_bij_nacht_place_du_Forum_Kroller-Muller_Museum_Otterlo_23-8-2016_13-35-40.jpg" id="7_d1ilt"]
 [ext_resource type="Script" uid="uid://cn1d3l5nidw40" path="res://Scripts/refPic.gd" id="11_d1ilt"]
 [ext_resource type="Script" uid="uid://btbdxplwta6n7" path="res://Scripts/animation_player.gd" id="13_fdnlq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wsu2k"]
+font_size = 100
+font_color = Color(1, 0.04517007, 0, 1)
+outline_size = 33
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jkdf5"]
+font_size = 50
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6iyac"]
 size = Vector3(28.018982, 13.120239, 8.666866)
@@ -76,7 +91,7 @@ shader_parameter/rodAmount = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsu2k"]
 transparency = 1
-albedo_color = Color(0.65882355, 0.65882355, 0.65882355, 0.43529412)
+albedo_color = Color(0.43137255, 0.43137255, 0.43137255, 0.34117648)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_6iyac"]
 material = SubResource("StandardMaterial3D_wsu2k")
@@ -303,6 +318,26 @@ _data = {
 
 [node name="Main" type="Node3D" unique_id=1576277524]
 
+[node name="gameOver" type="Label" parent="." unique_id=1174232892]
+visible = false
+z_index = 1
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(330, 200)
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_wsu2k")
+script = ExtResource("1_wsu2k")
+
+[node name="score" type="Label" parent="." unique_id=1777967773]
+z_index = 1
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(5, 2)
+label_settings = SubResource("LabelSettings_jkdf5")
+script = ExtResource("1_jkdf5")
+
 [node name="Area3D" type="Area3D" parent="." unique_id=1655208952]
 collision_layer = 2
 collision_mask = 2
@@ -367,8 +402,7 @@ size = Vector3(27.487915, 0.47802734, 49.098267)
 material = SubResource("StandardMaterial3D_hptm8")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=373158141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.723816, 8.977207, 17.836609)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.723816, 8.036622, 17.836609)
 use_collision = true
 size = Vector3(27.487915, 0.47802734, 49.098267)
 material = SubResource("StandardMaterial3D_hptm8")
@@ -461,8 +495,9 @@ offset_transform_enabled = true
 script = ExtResource("3_8gbba")
 scene_bright = 0.328
 cone_rod_weight = 1.0
-cone_scale = 0.282
+cone_scale = 0.354
 fovea_size = 3.136
+cone_amount = 0.727
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=247645706]
 environment = SubResource("Environment_8gbba")
@@ -587,3 +622,18 @@ script = ExtResource("13_fdnlq")
 [connection signal="view" from="Player" to="P1" method="_on_player_view"]
 [connection signal="view" from="Player" to="P2" method="_on_player_view"]
 [connection signal="view" from="Player" to="P3" method="_on_player_view"]
+[connection signal="caught" from="P1" to="CSGBox3D" method="_on_p_1_caught"]
+[connection signal="caught" from="P1" to="score" method="_on_p_1_caught"]
+[connection signal="caught" from="P1" to="gameOver" method="_on_p_1_caught"]
+[connection signal="lose" from="P1" to="gameOver" method="_on_p_1_lose"]
+[connection signal="wrong" from="P1" to="score" method="_on_p_1_wrong"]
+[connection signal="caught" from="P2" to="CSGBox3D2" method="_on_p_1_caught"]
+[connection signal="caught" from="P2" to="score" method="_on_p_1_caught"]
+[connection signal="caught" from="P2" to="gameOver" method="_on_p_1_caught"]
+[connection signal="lose" from="P2" to="gameOver" method="_on_p_1_lose"]
+[connection signal="wrong" from="P2" to="score" method="_on_p_1_wrong"]
+[connection signal="caught" from="P3" to="CSGBox3D3" method="_on_p_1_caught"]
+[connection signal="caught" from="P3" to="score" method="_on_p_1_caught"]
+[connection signal="caught" from="P3" to="gameOver" method="_on_p_1_caught"]
+[connection signal="lose" from="P3" to="gameOver" method="_on_p_1_lose"]
+[connection signal="wrong" from="P3" to="score" method="_on_p_1_wrong"]

@@ -3,6 +3,11 @@ extends Sprite2D
 var viewing = false
 var active = false
 var swapped = false
+var swapCount = 0
+
+signal caught
+signal wrong
+signal lose
 
 
 # Called when the node enters the scene tree for the first time.
@@ -61,9 +66,16 @@ func _on_area_3d_3_body_exited(body: Node3D) -> void:
 func _on_player_report() -> void:
 	if active == true && swapped == true:
 		print("correct")
-	else:
+		caught.emit()
+		swapped = false
+		swapCount -= 1
+		
+	elif active == true && swapped == false:
 		print("Wrong")
+		wrong.emit()
 
 
 func _on_csg_box_3d_texture_swapped() -> void:
 	swapped = true
+	lose.emit()
+	
