@@ -318,6 +318,15 @@ _data = {
 
 [node name="Main" type="Node3D" unique_id=1576277524]
 
+[node name="guide" type="Label" parent="." unique_id=131667478]
+z_index = 1
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(1050, 0)
+text = "Q = View reference photo
+R = Report stolen painting"
+
 [node name="gameOver" type="Label" parent="." unique_id=1174232892]
 visible = false
 z_index = 1
